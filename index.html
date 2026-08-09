@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AP4 폐수처리장 환경설비 Equipment List</title>
+<link rel="preconnect" href="https://rsms.me/" />
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+<style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --well: #f4f4f5;
+    --ink: #18181b;
+    --ink-2: #3f3f46;
+    --muted: #71717a;
+    --faint: #a1a1aa;
+    --line: rgba(9, 9, 11, 0.08);
+    --line-strong: rgba(9, 9, 11, 0.12);
+    --accent: #0d7a6f;
+    --accent-ink: #0b5f57;
+    --accent-wash: #e6f4f2;
+    --amber: #b45309;
+    --amber-wash: #fef3c7;
+    --blue: #1d4ed8;
+    --blue-wash: #e0e7ff;
+    --radius: 12px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* ---- Header ---- */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px; flex: 0 0 auto;
+    border-radius: 9px;
+    background: var(--accent);
+    display: grid; place-items: center;
+    color: #fff;
+  }
+  .brand-mark svg { width: 21px; height: 21px; }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .brand-text p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .meta-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: var(--well);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.rev { background: var(--accent-wash); color: var(--accent-ink); border-color: transparent; }
+
+  /* ---- Layout ---- */
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 20px 24px 64px; }
+
+  /* ---- Stats ---- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .stat { background: var(--surface); padding: 15px 18px; position: relative; transition: background .15s; }
+  .stat .label { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .stat .value {
+    margin-top: 5px;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .stat .value .unit { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 3px; }
+  .stat .stat-ref { margin-top: 3px; font-size: 11.5px; color: var(--faint); min-height: 15px; }
+  .stat-filtered { background: var(--accent-wash); }
+  .stat-filtered .value { color: var(--accent-ink); }
+  .stat-filtered .label { color: var(--accent); }
+  .stat-filtered::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  /* ---- Toolbar ---- */
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+  .search svg {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 17px; height: 17px; color: var(--faint); pointer-events: none;
+  }
+  .search input {
+    width: 100%;
+    height: 40px;
+    padding: 0 14px 0 37px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search input::placeholder { color: var(--faint); }
+  .search input:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-wash);
+  }
+  /* ---- Multi-select dropdown filter ---- */
+  .dd { position: relative; flex: 0 0 auto; }
+  .dd-btn {
+    height: 40px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    transition: border-color .15s, background .15s;
+  }
+  .dd-btn:hover { background: var(--well); }
+  .dd-btn:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); }
+  .dd-btn .chev { width: 15px; height: 15px; color: var(--faint); transition: transform .18s; }
+  .dd.open .dd-btn { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); }
+  .dd.open .dd-btn .chev { transform: rotate(180deg); }
+  .dd-btn.active { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-wash); }
+  .dd-btn .badge-n {
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: var(--accent);
+    color: #fff;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 5px;
+    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+  }
+  .dd-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 220px;
+    max-width: 320px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 11px;
+    box-shadow: 0 8px 28px rgba(9, 9, 11, 0.12), 0 2px 6px rgba(9, 9, 11, 0.06);
+    padding: 6px;
+    z-index: 40;
+    max-height: 340px;
+    display: none;
+    flex-direction: column;
+  }
+  .dd.open .dd-panel { display: flex; }
+  .dd[data-field="pidNo"] .dd-panel { min-width: 300px; max-width: 380px; }
+  .dd-panel .dd-tools {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px 7px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+    flex: 0 0 auto;
+  }
+  .dd-search { padding: 0 2px 6px; flex: 0 0 auto; }
+  .dd-search-input {
+    width: 100%;
+    height: 34px;
+    padding: 0 11px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--well);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .dd-search-input::placeholder { color: var(--faint); }
+  .dd-search-input:focus-visible {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-wash);
+  }
+  .dd-opts { overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+  .dd-noopt { padding: 14px 9px; text-align: center; font-size: 12.5px; color: var(--faint); }
+  .dd-panel .dd-tools button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-ink);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 5px;
+  }
+  .dd-panel .dd-tools button:hover { background: var(--accent-wash); }
+  .dd-opt {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    user-select: none;
+  }
+  .dd-opt:hover { background: var(--well); }
+  .dd-opt input {
+    appearance: none;
+    width: 17px; height: 17px;
+    flex: 0 0 auto;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;
+    transition: background .12s, border-color .12s;
+  }
+  .dd-opt input:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .dd-opt input:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px; top: 2px;
+    width: 4px; height: 8px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .dd-opt input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dd-opt .opt-label { flex: 1 1 auto; min-width: 0; }
+  .dd-opt .opt-count {
+    font-size: 11.5px;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+    flex: 0 0 auto;
+  }
+
+  /* ---- Active filter chips ---- */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .chips:empty { display: none; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--accent-ink);
+    background: var(--accent-wash);
+    border: 1px solid transparent;
+    padding: 4px 6px 4px 10px;
+    border-radius: 999px;
+    line-height: 1.4;
+  }
+  .chip .chip-field { color: var(--accent); opacity: .75; font-weight: 600; }
+  .chip button {
+    width: 18px; height: 18px;
+    display: grid; place-items: center;
+    border: none;
+    background: rgba(13, 122, 111, 0.14);
+    color: var(--accent-ink);
+    border-radius: 999px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+  }
+  .chip button:hover { background: rgba(13, 122, 111, 0.28); }
+  .chip button svg { width: 11px; height: 11px; }
+  .chip-clear {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+  .chip-clear:hover { color: var(--ink); background: var(--well); }
+  .count-note { font-size: 13px; color: var(--muted); margin-left: auto; white-space: nowrap; }
+  .btn-reset {
+    height: 40px;
+    padding: 0 15px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .15s;
+  }
+  .btn-reset:hover { background: var(--well); }
+  .btn-reset:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); outline: none; }
+  .count-note { font-size: 13px; color: var(--muted); margin-left: auto; white-space: nowrap; }
+
+  /* ---- Table ---- */
+  .table-scroll {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    position: sticky; top: 0;
+    background: var(--surface);
+    text-align: left;
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    padding: 11px 14px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--line-strong);
+    z-index: 5;
+    cursor: pointer;
+    user-select: none;
+  }
+  thead th.no-sort { cursor: default; }
+  thead th .th-inner { display: inline-flex; align-items: center; gap: 4px; }
+  thead th .arrow { opacity: 0; font-size: 10px; transition: opacity .12s; }
+  thead th.sorted .arrow { opacity: 1; color: var(--accent); }
+  th.num, td.num { text-align: right; }
+  tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--well); }
+  td.no { color: var(--faint); font-variant-numeric: tabular-nums; }
+  td.item code {
+    font-family: "Inter", monospace;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  td.name { font-weight: 500; color: var(--ink); min-width: 200px; }
+  td.spec { color: var(--muted); font-size: 12.5px; max-width: 220px; }
+  td.spec .spec-line { display: block; }
+  td.spec .spec-line b { font-weight: 500; color: var(--ink-2); }
+  .price { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--ink); white-space: nowrap; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2.5px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    line-height: 1.35;
+  }
+  .tag-wwt { background: var(--accent-wash); color: var(--accent-ink); }
+  .tag-reuse { background: var(--blue-wash); color: var(--blue); }
+  .tag-new { background: #dcfce7; color: #15803d; }
+  .tag-exist { background: var(--amber-wash); color: var(--amber); }
+  .cls-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: var(--well);
+    border: 1px solid var(--line);
+    padding: 2.5px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .proj-cell { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+  .proj-cell small { display: block; color: var(--faint); font-size: 11px; margin-top: 1px; }
+
+  .empty {
+    padding: 56px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .empty svg { width: 30px; height: 30px; color: var(--faint); margin-bottom: 8px; }
+
+  footer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 22px 24px 40px;
+    font-size: 12px;
+    color: var(--faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .count-note { margin-left: 0; width: 100%; order: 5; }
+    .wrap { padding: 16px 14px 48px; }
+    .header-inner { padding: 14px 16px; }
+    .dd { flex: 1 1 calc(50% - 6px); }
+    .dd-btn { width: 100%; justify-content: space-between; }
+    .dd-panel { min-width: 100%; }
+    .dd[data-field="pidNo"] .dd-panel { min-width: 100%; max-width: calc(100vw - 28px); }
+    .btn-reset { flex: 1 1 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.5C12 2.5 5.5 9 5.5 14a6.5 6.5 0 0 0 13 0C18.5 9 12 2.5 12 2.5Z"/>
+          <path d="M9 14.5a3 3 0 0 0 3 3"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>AP4 대응 폐수처리장 환경설비공사 — Equipment List</h1>
+        <p id="sub">WWT &amp; Reuse 설비 목록</p>
+      </div>
+    </div>
+    <div class="meta-badges" id="badges"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="stats" id="stats" aria-label="요약 통계"></section>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input id="q" type="search" placeholder="설비명, Item No, 사양 검색…" aria-label="설비 검색" autocomplete="off" />
+    </div>
+    <div class="dd" data-field="project"></div>
+    <div class="dd" data-field="type"></div>
+    <div class="dd" data-field="classification"></div>
+    <div class="dd" data-field="starting"></div>
+    <div class="dd" data-field="level2"></div>
+    <div class="dd" data-field="pidNo"></div>
+    <button class="btn-reset" id="reset" type="button">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      초기화
+    </button>
+    <span class="count-note" id="count"></span>
+  </div>
+
+  <div class="chips" id="chips" aria-live="polite"></div>
+
+  <div class="table-scroll">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th class="num no-sort" style="width:44px">No</th>
+          <th data-key="project">프로젝트</th>
+          <th data-key="itemNo">Item No.</th>
+          <th data-key="name">설비명</th>
+          <th data-key="classification">분류</th>
+          <th class="num" data-key="qtyTotal">수량</th>
+          <th class="num" data-key="powerTotal">동력<span style="font-weight:400"> (kW)</span></th>
+          <th class="no-sort">사양</th>
+          <th data-key="pidNo">P&amp;ID No.</th>
+          <th class="num" data-key="totalPrice">금액 (원)</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <span id="foot-meta"></span>
+  <span>본 목록은 첨부 EQ List(.xlsm)를 기반으로 자동 생성되었습니다.</span>
+</footer>
+
+<script>
+window.EQ_DATA = {"meta": {"title": "◈ Equipment List", "project": "Project : AP4 대응 폐수처리장 환경설비공사", "date": "Date : 2026-07-09", "rev": "Rev.05", "pidBase": "2026.06.18 P&ID 기준"}, "rows": [{"no": 1, "project": "AP4 Step1", "type": "Reuse", "lv2": "G2", "lv3": "중계 집수조", "seq": "P-04", "classification": "Pump_Process (G)", "level2": "도급", "itemNo": "G-98102 D", "name": "재이용2 중계 PUMP", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 110, "powerOper": 110, "powerTotal": 110, "starting": "INV", "specType": "Centrifugal_Volute", "material": "SCS14/SCS14/SUS316", "volume": "8.6m3/min x 45mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-8102 (P9)", "vendor": "태민", "unitPrice": 52000000, "totalPrice": 52000000, "status": null}, {"no": 2, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "CaOH2", "seq": "P-04", "classification": "Pump_Process (G)", "level2": "도급", "itemNo": "G-91901 P/Q", "name": "HF Ca(OH)2 PUMP", "qtyTotal": 2, "qtyOper": 1, "qtySpare": 1, "powerUnit": 3.7, "powerOper": 3.7, "powerTotal": 7.4, "starting": "DOL", "specType": "Centrifugal_Vortex", "material": "24Cr-GC/24Cr-GC/SUS304", "volume": "0.02m3/min x 20mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE21013-B-1901A (G2)", "vendor": "태민", "unitPrice": 8700000, "totalPrice": 17400000, "status": null}, {"no": 3, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "중계 집수조", "seq": "P-04", "classification": "Pump_Process (G)", "level2": "기설치", "itemNo": "G-01106 G/H", "name": "유기-TN 중계 PUMP (기설치)", "qtyTotal": 2, "qtyOper": 1, "qtySpare": 1, "powerUnit": 75, "powerOper": 75, "powerTotal": 150, "starting": "INV", "specType": "Centrifugal_Volute", "material": "SCS14/SCS14/SUS316", "volume": "4.8m3/min x 45mH", "size": null, "remark": "기설치", "gubun": "신설", "pidNo": "TWE25003-B-1105 (P10)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 4, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "A-01", "classification": "Agitator", "level2": "도급", "itemNo": "AG-91201 F", "name": "무기(HF) NO.6 1차 반응조 Agitator", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 3.7, "powerOper": 3.7, "powerTotal": 3.7, "starting": "DOL", "specType": "Hydrofoil", "material": "SUS316", "volume": "30rpm", "size": "2,700 x 3,400 x 5,000 (4,500)", "remark": "45.9m3", "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": "창신", "unitPrice": 15000000, "totalPrice": 15000000, "status": null}, {"no": 5, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "A-01", "classification": "Agitator", "level2": "도급", "itemNo": "AG-91202 F", "name": "무기(HF) NO.6 2차 반응조 Agitator", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 3.7, "powerOper": 3.7, "powerTotal": 3.7, "starting": "DOL", "specType": "Hydrofoil", "material": "SUS304", "volume": "30rpm", "size": "2,700 x 3,400 x 5,000 (4,500)", "remark": "45.9m3", "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": "창신", "unitPrice": 15000000, "totalPrice": 15000000, "status": null}, {"no": 6, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "A-01", "classification": "Agitator", "level2": "도급", "itemNo": "AG-91203 F", "name": "무기(HF) NO.6 3차 반응조 Agitator", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 2.2, "powerOper": 2.2, "powerTotal": 2.2, "starting": "DOL", "specType": "Hydrofoil", "material": "SUS304", "volume": "25rpm", "size": "2,700 x 3,400 x 5,000 (4,500)", "remark": "45.9m3", "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": "창신", "unitPrice": 15000000, "totalPrice": 15000000, "status": null}, {"no": 7, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "A-01", "classification": "Agitator", "level2": "도급", "itemNo": "AG-91204 K/L", "name": "무기(HF) NO.6 응집조 Agitator", "qtyTotal": 2, "qtyOper": 2, "qtySpare": null, "powerUnit": 1.5, "powerOper": 3, "powerTotal": 3, "starting": "DOL", "specType": "Hydrofoil", "material": "SUS304", "volume": "20rpm", "size": "2,700 x 8,000 x 5,000 (4,500)", "remark": "108.0m3", "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": "창신", "unitPrice": 15000000, "totalPrice": 30000000, "status": null}, {"no": 8, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "T-01", "classification": "Tank_Field fab.", "level2": "하도급", "itemNo": "D-91201 F", "name": "무기(HF) NO.6 1차 반응조", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CS + 내산 EPOXY", "volume": "2,700x3,400x5,000(4,500)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 9, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "T-01", "classification": "Tank_Field fab.", "level2": "하도급", "itemNo": "D-91202 F", "name": "무기(HF) NO.6 2차 반응조", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CS + 내산 EPOXY", "volume": "2,700x3,400x5,000(4,500)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 10, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "T-01", "classification": "Tank_Field fab.", "level2": "하도급", "itemNo": "D-91203 F", "name": "무기(HF) NO.6 3차 반응조", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CS + 내산 EPOXY", "volume": "2,700x3,400x5,000(4,500)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 11, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "T-01", "classification": "Tank_Field fab.", "level2": "하도급", "itemNo": "D-91204 F", "name": "무기(HF) NO.6 응집조", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CS + 내산 EPOXY", "volume": "2,700x8,000x5,000(4,500)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 12, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "T-01", "classification": "Tank_Field fab.", "level2": "하도급", "itemNo": "D-91205 F", "name": "무기(HF) NO.6 고속 경사판 침전조", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CS + 내산 EPOXY", "volume": "8,000x8,000x5,000(4,500)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 13, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "P-08", "classification": "Pump_Sludge", "level2": "도급", "itemNo": "G-91202 K/L", "name": "무기(HF) NO.6 SLUDGE 이송PUMP", "qtyTotal": 2, "qtyOper": 1, "qtySpare": 1, "powerUnit": 3.7, "powerOper": 3.7, "powerTotal": 7.4, "starting": "DOL", "specType": "Centrifugal_Vortex", "material": "SCS13/SCS13/SUS304", "volume": "0.3m3/min x 15mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": "태민", "unitPrice": 7500000, "totalPrice": 15000000, "status": null}, {"no": 14, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "R-01", "classification": "Reducer", "level2": "도급", "itemNo": "RD-91201 F", "name": "무기(HF) NO.6 고속 경사판 침전조 Reducer", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 1.5, "powerOper": 1.5, "powerTotal": 1.5, "starting": "DOL", "specType": "Gear", "material": "SUS304", "volume": "0.08rpm", "size": "8,000 x 8,000 x 5,000 (4,500)", "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": "다프", "unitPrice": 24000000, "totalPrice": 24000000, "status": null}, {"no": 15, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "HF Tank", "seq": "VN-01", "classification": "V-Notch", "level2": "하도급", "itemNo": "V-91201 F", "name": "V-Notch", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CFRP", "volume": null, "size": "900 x 1,500 x 1000", "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1205 (G2)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 16, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "처리수", "seq": "P-04", "classification": "Pump_Process (G)", "level2": "도급", "itemNo": "G-01604 C", "name": "처리수 이송 PUMP", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 90, "powerOper": 90, "powerTotal": 90, "starting": "Y-△", "specType": "Centrifugal_Volute", "material": "SCS13/SCS13/SUS304", "volume": "12.5m3/min x 20mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1608 (G3)", "vendor": "태민", "unitPrice": 40500000, "totalPrice": 40500000, "status": null}, {"no": 17, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "H2SO4", "seq": "P-03", "classification": "Pump_Chemical", "level2": "도급", "itemNo": "PU-91932 H/I", "name": "H2SO4 FEED PUMP TO. D-91203 F", "qtyTotal": 2, "qtyOper": 1, "qtySpare": 1, "powerUnit": 0.4, "powerOper": 0.4, "powerTotal": 0.8, "starting": "DOL", "specType": "Diaphragm", "material": "PVDF/PTFE", "volume": "8,000ml/min x 20mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1903A (G1)", "vendor": "태민", "unitPrice": 6200000, "totalPrice": 12400000, "status": null}, {"no": 18, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "PAC", "seq": "P-03", "classification": "Pump_Chemical", "level2": "도급", "itemNo": "PU-91941 I", "name": "PAC FEED PUMP TO. D-91205 F", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 0.4, "powerOper": 0.4, "powerTotal": 0.4, "starting": "DOL", "specType": "Diaphragm", "material": "PVDF/PTFE", "volume": "8,000ml/min x 20mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1904 (G2)", "vendor": "태민", "unitPrice": 6200000, "totalPrice": 6200000, "status": null}, {"no": 19, "project": "AP4 Step1", "type": "WWT", "lv2": "G2", "lv3": "Polymer", "seq": "P-03", "classification": "Pump_Chemical", "level2": "도급", "itemNo": "PU-91971 I", "name": "POLYMER FEED PUMP TO D-91204 F", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 0.75, "powerOper": 0.75, "powerTotal": 0.75, "starting": "DOL", "specType": "Diaphragm", "material": "SUS304/PTFE", "volume": "11,600ml/min x 20mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1907 (G2)", "vendor": "태민", "unitPrice": 4700000, "totalPrice": 4700000, "status": null}, {"no": 20, "project": "AP4 Step1", "type": "WWT", "lv2": "G3", "lv3": "HF 집수조", "seq": "P-04", "classification": "Pump_Process (G)", "level2": "도급", "itemNo": "G-01201 D/E", "name": "무기(HF)폐수 PUMP", "qtyTotal": 2, "qtyOper": 1, "qtySpare": 1, "powerUnit": 30, "powerOper": 30, "powerTotal": 60, "starting": "DOL", "specType": "Centrifugal_Vortex", "material": "CFRP", "volume": "2.8m3/min x 30mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1201 (G3)", "vendor": "태민", "unitPrice": 22400000, "totalPrice": 44800000, "status": null}, {"no": 21, "project": "AP4 Step2", "type": "Reuse", "lv2": "G3", "lv3": "재이용3 집수조", "seq": "P-04", "classification": "Pump_Process (G)", "level2": "도급", "itemNo": "G-08203 C", "name": "재이용3 이송 PUMP", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 30, "powerOper": 30, "powerTotal": 30, "starting": "DOL", "specType": "Centrifugal_Volute", "material": "SCS14/SCS14/SUS316", "volume": "2.4m3/min x 35mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE21019-B-8203", "vendor": "태민", "unitPrice": 22000000, "totalPrice": 22000000, "status": "도급심의O"}, {"no": 22, "project": "AP4 Step2", "type": "Reuse", "lv2": "G3", "lv3": "재이용3 처리수조", "seq": "P-04", "classification": "Pump_Process (G)", "level2": "도급", "itemNo": "G-08207 C", "name": "재이용3 처리수이송 PUMP", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 30, "powerOper": 30, "powerTotal": 30, "starting": "DOL", "specType": "Centrifugal_Volute", "material": "SCS13/SCS13/SUS304", "volume": "2.4m3/min x 40mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE21019-B-8206", "vendor": "태민", "unitPrice": 19300000, "totalPrice": 19300000, "status": "도급심의O"}, {"no": 23, "project": "AP4 Step2", "type": "Reuse", "lv2": "G3", "lv3": "NO.3 FILTER FEED TANK", "seq": "P-04", "classification": "Pump_Process (G)", "level2": "도급", "itemNo": "G-08502 C", "name": "NO.3 FILTER FEED PUMP", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 37, "powerOper": 37, "powerTotal": 37, "starting": "Y-△", "specType": "Centrifugal_Volute", "material": "SCS13/SCS13/SUS304", "volume": "2.7m3/min x 40mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE21019-B-8501", "vendor": "태민", "unitPrice": 23000000, "totalPrice": 23000000, "status": "도급심의O"}, {"no": 24, "project": "AP4 Step2", "type": "Reuse", "lv2": "G3", "lv3": null, "seq": "V-01", "classification": "Vessel", "level2": "도급", "itemNo": "C-08501 B", "name": "A/C FILTER", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Cylindrical", "material": "SS400 (Internal 내산 Epoxy)", "volume": "AC 8.6m3/set (8x30mesh), Anthracite 1.7m3/set (0.9~1.1mm), Gravel 1.3m3/set (10~20mm)", "size": "ø3,300 × 2,500", "remark": null, "gubun": "신설", "pidNo": "TWE21019-B-8502", "vendor": "진성", "unitPrice": 109000000, "totalPrice": 109000000, "status": "도급심의O"}, {"no": 25, "project": "AP4 Step2", "type": "Reuse", "lv2": "G3", "lv3": null, "seq": "V-01", "classification": "Vessel", "level2": "도급", "itemNo": "C-08502 B", "name": "JMF FILTER", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Cylindrical", "material": "SS400 (Internal 내산 Epoxy)", "volume": "Jel Cleer 7.2m3/set (0.26~0.33mm), Garnet 1.7m3/set (1.2~2.0mm), Gravel 1.7m3/set (10~20mm)", "size": "ø3,300 × 2,500", "remark": null, "gubun": "신설", "pidNo": "TWE21019-B-8502", "vendor": "진성", "unitPrice": 109000000, "totalPrice": 109000000, "status": "도급심의O"}, {"no": 26, "project": "AP4 Step2", "type": "Reuse", "lv2": "G3", "lv3": null, "seq": "M-01", "classification": "Media", "level2": "도급", "itemNo": "C-08502 B", "name": "Jel Cleer", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": null, "material": null, "volume": "7.2m3/set (유효경 0.26~0.33mm)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE21019-B-8502", "vendor": "회명", "unitPrice": 156950000, "totalPrice": 156950000, "status": "도급심의O"}, {"no": 27, "project": "AP4 선투자", "type": "WWT", "lv2": "G2", "lv3": "HF 집수조", "seq": "P-04", "classification": "Pump_Process (G)", "level2": "도급", "itemNo": "G-N91301 D/E", "name": "무기(HF) 1단 처리 PUMP", "qtyTotal": 2, "qtyOper": 1, "qtySpare": 1, "powerUnit": 30, "powerOper": 30, "powerTotal": 60, "starting": "DOL", "specType": "Centrifugal_Volute", "material": "SCS13/SCS13/SUS304", "volume": "2.8m3/min x 30mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1301 (G2)", "vendor": "태민", "unitPrice": 22400000, "totalPrice": 44800000, "status": "승계_도급심의X"}, {"no": 28, "project": "AP4 선투자", "type": "WWT", "lv2": "G3", "lv3": "HF 집수조", "seq": "P-04", "classification": "Pump_Process (G)", "level2": "도급", "itemNo": "G-N01401 C/D", "name": "무기(HF) 1단 처리 PUMP", "qtyTotal": 2, "qtyOper": 1, "qtySpare": 1, "powerUnit": 30, "powerOper": 30, "powerTotal": 60, "starting": "DOL", "specType": "Centrifugal_Volute", "material": "SCS13/SCS13/SUS304", "volume": "2.8m3/min x 30mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1401 (G3)", "vendor": "태민", "unitPrice": 22400000, "totalPrice": 44800000, "status": "승계_도급심의X"}, {"no": 29, "project": "AP4 선투자", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "A-01", "classification": "Agitator", "level2": "도급", "itemNo": "AG-N01401 B", "name": "무기 2단 후처리 1차 반응조 Agitator", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 3.7, "powerOper": 3.7, "powerTotal": 3.7, "starting": "DOL", "specType": "Hydrofoil", "material": "SUS316", "volume": "30rpm", "size": "2,200 x 3,200 x 5,500 (5,000)", "remark": "38.7m3", "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": "창신", "unitPrice": 15000000, "totalPrice": 15000000, "status": "승계_도급심의X"}, {"no": 30, "project": "AP4 선투자", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "A-01", "classification": "Agitator", "level2": "도급", "itemNo": "AG-N01402 B", "name": "무기 2단 후처리 2차 반응조 Agitator", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 3.7, "powerOper": 3.7, "powerTotal": 3.7, "starting": "DOL", "specType": "Hydrofoil", "material": "SUS304", "volume": "30rpm", "size": "2,200 x 3,200 x 5,500 (5,000)", "remark": "38.7m3", "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": "창신", "unitPrice": 15000000, "totalPrice": 15000000, "status": "승계_도급심의X"}, {"no": 31, "project": "AP4 선투자", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "A-01", "classification": "Agitator", "level2": "도급", "itemNo": "AG-N01403 B", "name": "무기 2단 후처리 3차 반응조 Agitator", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 2.2, "powerOper": 2.2, "powerTotal": 2.2, "starting": "DOL", "specType": "Hydrofoil", "material": "SUS304", "volume": "25rpm", "size": "2,200 x 3,200 x 5,500 (5,000)", "remark": "38.7m3", "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": "창신", "unitPrice": 15000000, "totalPrice": 15000000, "status": "승계_도급심의X"}, {"no": 32, "project": "AP4 선투자", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "A-01", "classification": "Agitator", "level2": "도급", "itemNo": "AG-N01404 C/D", "name": "무기 2단 후처리 응집조 Agitator", "qtyTotal": 2, "qtyOper": 2, "qtySpare": null, "powerUnit": 1.5, "powerOper": 3, "powerTotal": 3, "starting": "DOL", "specType": "Hydrofoil", "material": "SUS304", "volume": "20rpm", "size": "2,400 x 6,600 x 5,500 (5,500)", "remark": "87.1m3", "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": "창신", "unitPrice": 15000000, "totalPrice": 30000000, "status": "승계_도급심의X"}, {"no": 33, "project": "AP4 Step2", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "T-01", "classification": "Tank_Field fab.", "level2": "하도급", "itemNo": "D-91201 F", "name": "무기 2단 후처리 1차 반응조", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CS + 내산 EPOXY", "volume": "3,200 x 2,200 x 5,500 (5,000)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 34, "project": "AP4 Step2", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "T-01", "classification": "Tank_Field fab.", "level2": "하도급", "itemNo": "D-91202 F", "name": "무기 2단 후처리 2차 반응조", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CS + 내산 EPOXY", "volume": "3,200 x 2,200 x 5,500 (5,000)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 35, "project": "AP4 Step2", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "T-01", "classification": "Tank_Field fab.", "level2": "하도급", "itemNo": "D-91203 F", "name": "무기 2단 후처리 3차 반응조", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CS + 내산 EPOXY", "volume": "3,200 x 2,200 x 5,500 (5,000)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 36, "project": "AP4 Step2", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "T-01", "classification": "Tank_Field fab.", "level2": "하도급", "itemNo": "D-91204 F", "name": "무기 2단 후처리 응집조", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CS + 내산 EPOXY", "volume": "2,400 x 6,600 x 5,500 (5,000)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 37, "project": "AP4 Step2", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "T-01", "classification": "Tank_Field fab.", "level2": "하도급", "itemNo": "D-91205 F", "name": "무기 2단 고속 경사판 침전조", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": null, "powerOper": 0, "powerTotal": 0, "starting": "NA", "specType": "Rectangular", "material": "CS + 내산 EPOXY", "volume": "6,000 x 6,000 x 5,500 (5,000)", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": null, "unitPrice": null, "totalPrice": 0, "status": null}, {"no": 38, "project": "AP4 선투자", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "P-08", "classification": "Pump_Sludge", "level2": "도급", "itemNo": "G-N01402 C/D", "name": "무기 2단 후처리 SLUDGE 이송PUMP", "qtyTotal": 2, "qtyOper": 1, "qtySpare": 1, "powerUnit": 3.7, "powerOper": 3.7, "powerTotal": 7.4, "starting": "DOL", "specType": "Centrifugal_Vortex", "material": "SCS13/SCS13/SUS304", "volume": "0.3m3/min x 15mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": "태민", "unitPrice": 7500000, "totalPrice": 15000000, "status": "승계_도급심의X"}, {"no": 39, "project": "AP4 선투자", "type": "WWT", "lv2": "G3", "lv3": "HF Tank", "seq": "R-01", "classification": "Reducer", "level2": "도급", "itemNo": "RD-N01401 B", "name": "무기 2단 고속 경사판 침전조 Reducer", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 1.5, "powerOper": 1.5, "powerTotal": 1.5, "starting": "DOL", "specType": "Gear", "material": "SUS304", "volume": "0.11rpm", "size": "6,000 x 6,000 x 5,500 (5,000)", "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1402 (G3)", "vendor": "다프", "unitPrice": 24000000, "totalPrice": 24000000, "status": "승계_도급심의X"}, {"no": 40, "project": "AP4 선투자", "type": "WWT", "lv2": "G3", "lv3": "NaOH", "seq": "P-03", "classification": "Pump_Chemical", "level2": "도급", "itemNo": "PU-01902 C", "name": "NaOH FEED PUMP TO D-N01403 B", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 0.4, "powerOper": 0.4, "powerTotal": 0.4, "starting": "DOL", "specType": "Diaphragm", "material": "SUS304/PTFE", "volume": "3,500ml/min x 20mH", "size": null, "remark": "유휴자재사용", "gubun": "신설", "pidNo": "TWE25003-B-1902 (G3)", "vendor": "태민", "unitPrice": 4700000, "totalPrice": null, "status": "승계_도급심의X"}, {"no": 41, "project": "AP4 선투자", "type": "WWT", "lv2": "G3", "lv3": "PAC", "seq": "P-03", "classification": "Pump_Chemical", "level2": "도급", "itemNo": "PU-N01904 C", "name": "PAC FEED PUMP TO D-N01402 B", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 0.4, "powerOper": 0.4, "powerTotal": 0.4, "starting": "DOL", "specType": "Diaphragm", "material": "PVDF/PTFE", "volume": "8,000ml/min x 20mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1904 (G3)", "vendor": "태민", "unitPrice": 6200000, "totalPrice": 6200000, "status": "승계_도급심의X"}, {"no": 42, "project": "AP4 선투자", "type": "WWT", "lv2": "G3", "lv3": "Polymer", "seq": "P-03", "classification": "Pump_Chemical", "level2": "도급", "itemNo": "PU-01907 I", "name": "POL(-) FEED PUMP TO D-N01404 B", "qtyTotal": 1, "qtyOper": 1, "qtySpare": null, "powerUnit": 0.75, "powerOper": 0.75, "powerTotal": 0.75, "starting": "DOL", "specType": "Diaphragm", "material": "SUS304/PTFE", "volume": "11,600ml/min x 20mH", "size": null, "remark": null, "gubun": "신설", "pidNo": "TWE25003-B-1907 (G3)", "vendor": "태민", "unitPrice": 4700000, "totalPrice": 4700000, "status": "승계_도급심의X"}]};
+</script>
+<script>
+(function () {
+  var DATA = window.EQ_DATA || { meta: {}, rows: [] };
+  var rows = DATA.rows;
+  var meta = DATA.meta || {};
+
+  // ---- Meta parsing ----
+  function clean(s, prefix) {
+    if (!s) return "";
+    s = String(s).replace(prefix, "").trim();
+    return s;
+  }
+  var projectName = clean(meta.project, /^Project\s*:\s*/);
+  var dateStr = clean(meta.date, /^Date\s*:\s*/);
+  var rev = meta.rev || "";
+  var pidBase = meta.pidBase || "";
+
+  document.getElementById("sub").textContent = projectName || "WWT & Reuse 설비 목록";
+  document.getElementById("badges").innerHTML =
+    (rev ? '<span class="badge rev">' + esc(rev) + "</span>" : "") +
+    (dateStr ? '<span class="badge">' + esc(dateStr) + "</span>" : "") +
+    (pidBase ? '<span class="badge">' + esc(pidBase) + "</span>" : "");
+  document.getElementById("foot-meta").textContent =
+    [projectName, rev, dateStr].filter(Boolean).join("  ·  ");
+
+  // ---- Helpers ----
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function num(v) { return typeof v === "number" ? v : null; }
+  function fmt(v) { return v == null ? "" : v.toLocaleString("ko-KR"); }
+  function money(v) { return v == null || v === 0 ? '<span style="color:var(--faint)">—</span>' : fmt(v); }
+
+  // ---- Stats (grand totals for reference) ----
+  var round1 = function (v) { return Math.round(v * 10) / 10; };
+  var GRAND = {
+    count: rows.length,
+    qty: rows.reduce(function (a, r) { return a + (num(r.qtyTotal) || 0); }, 0),
+    power: rows.reduce(function (a, r) { return a + (num(r.powerTotal) || 0); }, 0),
+    price: rows.reduce(function (a, r) { return a + (num(r.totalPrice) || 0); }, 0)
+  };
+
+  function statHtml(label, value, unit, ref, active) {
+    return '<div class="stat' + (active ? " stat-filtered" : "") + '">' +
+      '<div class="label">' + label + "</div>" +
+      '<div class="value tnum">' + value +
+      (unit ? '<span class="unit">' + unit + "</span>" : "") + "</div>" +
+      (ref ? '<div class="stat-ref tnum">' + ref + "</div>" : "") +
+      "</div>";
+  }
+
+  // Recompute stat cards from the currently filtered list
+  function renderStats(list, filtered) {
+    var sQty = list.reduce(function (a, r) { return a + (num(r.qtyTotal) || 0); }, 0);
+    var sPower = list.reduce(function (a, r) { return a + (num(r.powerTotal) || 0); }, 0);
+    var sPrice = list.reduce(function (a, r) { return a + (num(r.totalPrice) || 0); }, 0);
+    function ref(cur, total, fmtFn) {
+      if (!filtered) return "";
+      return '전체 ' + fmtFn(total) + ' 중';
+    }
+    document.getElementById("stats").innerHTML =
+      statHtml("설비 항목", fmt(list.length), "건",
+        ref(list.length, GRAND.count, fmt), filtered) +
+      statHtml("수량 합계", fmt(sQty), "ea",
+        ref(sQty, GRAND.qty, fmt), filtered) +
+      statHtml("동력 합계", fmt(round1(sPower)), "kW",
+        ref(sPower, GRAND.power, function (v) { return fmt(round1(v)); }), filtered) +
+      statHtml("금액 합계", "₩" + fmt(sPrice), "",
+        ref(sPrice, GRAND.price, function (v) { return "₩" + fmt(v); }), filtered);
+  }
+
+  // ---- Filter definitions (multi-select) ----
+  var FILTERS = [
+    { field: "project", label: "프로젝트" },
+    { field: "type", label: "구분" },
+    { field: "classification", label: "분류" },
+    { field: "starting", label: "기동방식" },
+    { field: "level2", label: "계약구분" },
+    { field: "pidNo", label: "P&ID No.", searchable: true }
+  ];
+
+  function uniqCounts(key) {
+    var map = {};
+    rows.forEach(function (r) {
+      var v = r[key];
+      if (v == null || v === "") return;
+      map[v] = (map[v] || 0) + 1;
+    });
+    return Object.keys(map).sort(function (a, b) { return a.localeCompare(b, "ko"); })
+      .map(function (v) { return { value: v, count: map[v] }; });
+  }
+
+  // ---- State: each filter field holds a Set of selected values ----
+  var state = { q: "", sortKey: "no", sortDir: 1, sel: {} };
+  FILTERS.forEach(function (f) { state.sel[f.field] = {}; });
+
+  function selectedValues(field) { return Object.keys(state.sel[field]); }
+  function selectedCount(field) { return selectedValues(field).length; }
+
+  function classTag(c) {
+    return c ? '<span class="cls-tag">' + esc(c) + "</span>" : "";
+  }
+  function typeTag(t) {
+    if (!t) return "";
+    var cls = t === "Reuse" ? "tag-reuse" : "tag-wwt";
+    return '<span class="tag ' + cls + '">' + esc(t) + "</span>";
+  }
+  function gubunTag(g) {
+    if (!g) return "";
+    var isExist = /기설치/.test(g);
+    return '<span class="tag ' + (isExist ? "tag-exist" : "tag-new") + '">' + esc(g) + "</span>";
+  }
+
+  function specCell(r) {
+    var lines = [];
+    if (r.specType) lines.push('<span class="spec-line"><b>' + esc(r.specType) + "</b></span>");
+    if (r.volume) lines.push('<span class="spec-line">' + esc(r.volume) + "</span>");
+    if (r.material) lines.push('<span class="spec-line">' + esc(r.material) + "</span>");
+    if (r.size) lines.push('<span class="spec-line">' + esc(r.size) + "</span>");
+    if (r.starting) lines.push('<span class="spec-line" style="color:var(--faint)">기동: ' + esc(r.starting) + "</span>");
+    return lines.join("");
+  }
+
+  function qtyCell(r) {
+    var t = num(r.qtyTotal);
+    if (t == null) return "";
+    var extra = "";
+    if (num(r.qtySpare)) extra = '<span style="color:var(--faint);font-size:11px"> (예비 ' + r.qtySpare + ")</span>";
+    return '<span class="tnum">' + t + "</span>" + extra;
+  }
+  function powerCell(r) {
+    var t = num(r.powerTotal);
+    if (t == null) return '<span style="color:var(--faint)">—</span>';
+    var unit = num(r.powerUnit);
+    var sub = unit != null && num(r.qtyTotal) > 1 ? '<span style="color:var(--faint);font-size:11px"> (' + unit + "×)</span>" : "";
+    return '<span class="tnum">' + t + "</span>" + sub;
+  }
+
+  function passes(r) {
+    for (var i = 0; i < FILTERS.length; i++) {
+      var field = FILTERS[i].field;
+      var vals = selectedValues(field);
+      if (vals.length && !state.sel[field][r[field]]) return false;
+    }
+    if (state.q) {
+      var hay = [r.name, r.itemNo, r.specType, r.material, r.volume, r.size, r.pidNo, r.classification, r.lv3, r.vendor]
+        .filter(Boolean).join(" ").toLowerCase();
+      if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+    }
+    return true;
+  }
+
+  function sortRows(list) {
+    var k = state.sortKey, d = state.sortDir;
+    return list.slice().sort(function (a, b) {
+      var va = a[k], vb = b[k];
+      var na = typeof va === "number", nb = typeof vb === "number";
+      if (na && nb) return (va - vb) * d;
+      va = va == null ? "" : String(va);
+      vb = vb == null ? "" : String(vb);
+      return va.localeCompare(vb, "ko") * d;
+    });
+  }
+
+  function render() {
+    var list = sortRows(rows.filter(passes));
+    var tbody = document.getElementById("tbody");
+    if (!list.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="10"><div class="empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>' +
+        '<div>조건에 맞는 설비가 없습니다.</div></div></td></tr>';
+    } else {
+      tbody.innerHTML = list.map(function (r) {
+        return "<tr>" +
+          '<td class="no num">' + esc(r.no) + "</td>" +
+          '<td><div class="proj-cell">' + esc(r.project) + " " + typeTag(r.type) +
+            (r.lv3 ? "<small>" + esc(r.lv3) + "</small>" : "") + "</div></td>" +
+          '<td class="item"><code>' + esc(r.itemNo) + "</code>" +
+            (r.gubun ? " " + gubunTag(r.gubun) : "") + "</td>" +
+          '<td class="name">' + esc(r.name) +
+            (r.level2 ? '<div style="font-size:11.5px;color:var(--faint);font-weight:400;margin-top:2px">' + esc(r.level2) + "</div>" : "") +
+            "</td>" +
+          "<td>" + classTag(r.classification) + "</td>" +
+          '<td class="num">' + qtyCell(r) + "</td>" +
+          '<td class="num">' + powerCell(r) + "</td>" +
+          '<td class="spec">' + specCell(r) + "</td>" +
+          '<td style="color:var(--muted);font-size:12px;white-space:nowrap">' + esc(r.pidNo || "") + "</td>" +
+          '<td class="num price">' + money(num(r.totalPrice)) + "</td>" +
+          "</tr>";
+      }).join("");
+    }
+    var sumP = list.reduce(function (a, r) { return a + (num(r.totalPrice) || 0); }, 0);
+    document.getElementById("count").innerHTML =
+      "<b class='tnum'>" + list.length + "</b> / " + rows.length + " 건" +
+      (sumP ? "  ·  ₩<span class='tnum'>" + fmt(sumP) + "</span>" : "");
+    renderStats(list, isFiltered());
+    updateHeaders();
+    renderChips();
+    updateDropdownButtons();
+  }
+
+  // Any active filter or search term?
+  function isFiltered() {
+    if (state.q) return true;
+    for (var i = 0; i < FILTERS.length; i++) {
+      if (selectedCount(FILTERS[i].field)) return true;
+    }
+    return false;
+  }
+
+  // ---- Chips (active filters) ----
+  function renderChips() {
+    var chips = [];
+    FILTERS.forEach(function (f) {
+      selectedValues(f.field).forEach(function (v) {
+        chips.push(
+          '<span class="chip"><span class="chip-field">' + esc(f.label) + "</span>" + esc(v) +
+          '<button type="button" data-field="' + esc(f.field) + '" data-value="' + esc(v) +
+          '" aria-label="' + esc(f.label + " " + v) + ' 필터 제거">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+          "</button></span>"
+        );
+      });
+    });
+    var el = document.getElementById("chips");
+    if (!chips.length) { el.innerHTML = ""; return; }
+    el.innerHTML = chips.join("") +
+      '<button class="chip-clear" type="button" id="chip-clear-all">전체 해제</button>';
+  }
+
+  function updateHeaders() {
+    var ths = document.querySelectorAll("thead th[data-key]");
+    ths.forEach(function (th) {
+      var key = th.getAttribute("data-key");
+      var inner = th.querySelector(".th-inner");
+      if (!inner) {
+        var txt = th.innerHTML;
+        th.innerHTML = '<span class="th-inner">' + txt + '<span class="arrow"></span></span>';
+        inner = th.querySelector(".th-inner");
+      }
+      var arrow = th.querySelector(".arrow");
+      if (key === state.sortKey) {
+        th.classList.add("sorted");
+        arrow.textContent = state.sortDir === 1 ? "▲" : "▼";
+      } else {
+        th.classList.remove("sorted");
+        arrow.textContent = "";
+      }
+    });
+  }
+
+  // ---- Build dropdown filters ----
+  function buildDropdowns() {
+    FILTERS.forEach(function (f) {
+      var host = document.querySelector('.dd[data-field="' + f.field + '"]');
+      if (!host) return;
+      var opts = uniqCounts(f.field);
+      var optsHtml = opts.map(function (o) {
+        return '<label class="dd-opt">' +
+          '<input type="checkbox" value="' + esc(o.value) + '" data-field="' + esc(f.field) + '" />' +
+          '<span class="opt-label">' + esc(o.value) + "</span>" +
+          '<span class="opt-count tnum">' + o.count + "</span></label>";
+      }).join("");
+      var searchHtml = f.searchable
+        ? '<div class="dd-search"><input type="text" class="dd-search-input" placeholder="' +
+          esc(f.label) + ' 검색…" aria-label="' + esc(f.label) + ' 옵션 검색" autocomplete="off" /></div>'
+        : "";
+      host.innerHTML =
+        '<button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">' +
+          "<span>" + esc(f.label) + "</span>" +
+          '<span class="badge-n" hidden></span>' +
+          '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
+        "</button>" +
+        '<div class="dd-panel" role="group" aria-label="' + esc(f.label) + ' 필터">' +
+          '<div class="dd-tools"><button type="button" data-act="all" data-field="' + esc(f.field) + '">전체 선택</button>' +
+          '<button type="button" data-act="none" data-field="' + esc(f.field) + '">해제</button></div>' +
+          searchHtml +
+          '<div class="dd-opts">' + optsHtml + '<div class="dd-noopt" hidden>일치하는 항목 없음</div></div>' +
+        "</div>";
+
+      var btn = host.querySelector(".dd-btn");
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = host.classList.contains("open");
+        closeAllDropdowns();
+        if (!isOpen) {
+          host.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          var si = host.querySelector(".dd-search-input");
+          if (si) setTimeout(function () { si.focus(); }, 0);
+        }
+      });
+
+      // In-panel option search (searchable filters only)
+      var searchInput = host.querySelector(".dd-search-input");
+      if (searchInput) {
+        searchInput.addEventListener("click", function (e) { e.stopPropagation(); });
+        searchInput.addEventListener("input", function () {
+          var term = searchInput.value.toLowerCase();
+          var visible = 0;
+          host.querySelectorAll(".dd-opt").forEach(function (lbl) {
+            var txt = (lbl.textContent || "").toLowerCase();
+            var show = txt.indexOf(term) > -1;
+            lbl.hidden = !show;
+            if (show) visible++;
+          });
+          var noOpt = host.querySelector(".dd-noopt");
+          if (noOpt) noOpt.hidden = visible !== 0;
+        });
+      }
+
+      host.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          if (cb.checked) state.sel[f.field][cb.value] = 1;
+          else delete state.sel[f.field][cb.value];
+          render();
+        });
+      });
+
+      host.querySelectorAll(".dd-tools button").forEach(function (tb) {
+        tb.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var act = tb.getAttribute("data-act");
+          host.querySelectorAll(".dd-opt").forEach(function (lbl) {
+            if (lbl.hidden) return; // only act on currently visible (post-search) options
+            var cb = lbl.querySelector('input[type="checkbox"]');
+            if (!cb) return;
+            if (act === "all") { cb.checked = true; state.sel[f.field][cb.value] = 1; }
+            else { cb.checked = false; delete state.sel[f.field][cb.value]; }
+          });
+          render();
+        });
+      });
+    });
+  }
+
+  function closeAllDropdowns() {
+    document.querySelectorAll(".dd.open").forEach(function (d) {
+      d.classList.remove("open");
+      var b = d.querySelector(".dd-btn");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function updateDropdownButtons() {
+    FILTERS.forEach(function (f) {
+      var host = document.querySelector('.dd[data-field="' + f.field + '"]');
+      if (!host) return;
+      var btn = host.querySelector(".dd-btn");
+      var badge = host.querySelector(".badge-n");
+      var n = selectedCount(f.field);
+      if (n > 0) {
+        btn.classList.add("active");
+        badge.hidden = false;
+        badge.textContent = n;
+      } else {
+        btn.classList.remove("active");
+        badge.hidden = true;
+      }
+      // keep checkboxes in sync (e.g. after reset)
+      host.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+        cb.checked = !!state.sel[f.field][cb.value];
+      });
+    });
+  }
+
+  function clearAllFilters() {
+    FILTERS.forEach(function (f) { state.sel[f.field] = {}; });
+    state.q = "";
+    document.getElementById("q").value = "";
+    render();
+  }
+
+  // ---- Events ----
+  buildDropdowns();
+
+  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+  document.getElementById("reset").addEventListener("click", clearAllFilters);
+
+  // Chip removal (event delegation)
+  document.getElementById("chips").addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("button") : null;
+    if (!btn) return;
+    if (btn.id === "chip-clear-all") { clearAllFilters(); return; }
+    var field = btn.getAttribute("data-field");
+    var value = btn.getAttribute("data-value");
+    if (field && value != null) { delete state.sel[field][value]; render(); }
+  });
+
+  // Close dropdowns on outside click / Esc
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".dd")) closeAllDropdowns();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAllDropdowns();
+  });
+
+  document.querySelectorAll("thead th[data-key]").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var key = th.getAttribute("data-key");
+      if (state.sortKey === key) state.sortDir *= -1;
+      else { state.sortKey = key; state.sortDir = 1; }
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
